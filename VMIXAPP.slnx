@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="VMIXAPP.csproj" />
+  <Folder Name="/Application/">
+    <Project Path="src/VMIXAPP.csproj" />
+  </Folder>
 </Solution>

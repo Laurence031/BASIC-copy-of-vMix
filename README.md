@@ -35,15 +35,15 @@ A Windows desktop application that provides a basic vMix-style video production 
 ### Build from the Command Line
 
 ```powershell
-dotnet restore
-dotnet build
-dotnet run --project VMIXAPP.csproj
+dotnet restore src/VMIXAPP.csproj
+dotnet build src/VMIXAPP.csproj
+dotnet run --project src/VMIXAPP.csproj
 ```
 
 To build a Release package:
 
 ```powershell
-dotnet build VMIXAPP.csproj -c Release
+dotnet build src/VMIXAPP.csproj -c Release
 ```
 
 ## Using the Application
@@ -75,14 +75,19 @@ The Add Input dialog validates that the selected path exists before closing succ
 
 ```text
 VMIXAPP/
-|-- App.xaml
-|-- App.xaml.cs
-|-- VMIXAPP.csproj
-|-- WindowsForms/
-|   |-- MainWindow.xaml
-|   |-- MainWindow.xaml.cs
-|   |-- Windowaddinput.xaml
-|   `-- Windowaddinput.xaml.cs
+|-- assets/
+|   `-- Image1.png
+|-- src/
+|   |-- App.xaml
+|   |-- App.xaml.cs
+|   |-- AssemblyInfo.cs
+|   |-- VMIXAPP.csproj
+|   `-- Views/
+|       |-- MainWindow.xaml
+|       |-- MainWindow.xaml.cs
+|       |-- Windowaddinput.xaml
+|       `-- Windowaddinput.xaml.cs
+|-- VMIXAPP.slnx
 `-- README.md
 ```
 
