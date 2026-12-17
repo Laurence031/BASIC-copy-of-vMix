@@ -1,0 +1,149 @@
+﻿<Window x:Class="VMIXAPP.Windowaddinput"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VMIXAPP"
+        mc:Ignorable="d"
+        Title="Input Select" Height="550" Width="900"
+        MinHeight="430" MinWidth="720"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip"
+        Background="#1E2328" Foreground="#F0F2F4"
+        FontFamily="Arial" FontSize="11">
+    <Window.Resources>
+        <Style x:Key="CategoryButton" TargetType="Button">
+            <Setter Property="Height" Value="21" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="5,0" />
+            <Setter Property="Foreground" Value="#E5E9ED" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="10" />
+        </Style>
+        <Style x:Key="DialogButton" TargetType="Button">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="MinWidth" Value="88" />
+            <Setter Property="Margin" Value="4,0,0,0" />
+            <Setter Property="Foreground" Value="#E5E9ED" />
+            <Setter Property="Background" Value="#2A333C" />
+            <Setter Property="BorderBrush" Value="#39444E" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="11" />
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="#303941" BorderThickness="1" CornerRadius="5" Background="#1E2328">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="142" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#0B1115" CornerRadius="4,0,0,4" Padding="5,7">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="CategoryButtonsPanel">
+                        <Button Style="{StaticResource CategoryButton}" Content="▣   Video" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="●   DVD" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="▣   List" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="■   Camera" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="▱   NDI / Desktop Capture" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="♟   Stream / SRT" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="↻   Instant Replay" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="▧   Image Sequence / Stinger" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="◷   Video Delay" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="▧   Image" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="▣   Photos" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="▤   PowerPoint" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="■   Colour" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="♫   Audio" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="♫   Audio Input" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="T   Title" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="▣   Virtual Set" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="▤   Web Browser" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="▣   Video Call" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="◉   Zoom" Click="CategoryButton_Click" />
+                        <Button Style="{StaticResource CategoryButton}" Content="▱   Telestrator" Click="CategoryButton_Click" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <Grid Grid.Column="1" Margin="5,5,5,5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="28" />
+                    <RowDefinition Height="27" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="29" />
+                    <RowDefinition Height="36" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="#080D11" Padding="7,0">
+                    <TextBlock Text="Select the Video file to open." VerticalAlignment="Center" />
+                </Border>
+
+                <Grid Grid.Row="1" Margin="4,4,0,3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="214*" />
+                        <ColumnDefinition Width="21*"/>
+                        <ColumnDefinition Width="64*"/>
+                        <ColumnDefinition Width="375*"/>
+                        <ColumnDefinition Width="68" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="3" Content="Browse" Margin="371,-4,10,0" Background="#F1F1F1" Foreground="#222222" BorderBrush="#B9B9B9" Click="BrowseFile_Click" Height="20" VerticalAlignment="Top" Grid.ColumnSpan="2" />
+                </Grid>
+
+                <TextBox x:Name="VideoPathTextBox"
+                 Grid.Column="0"
+                 Height="22"
+                 VerticalContentAlignment="Center"
+                 Background="White"
+                 Foreground="#111111"
+                 BorderBrush="#AEB5BB" VerticalAlignment="Top" Text="" Margin="4,0,83,0" Grid.Row="1" />
+
+                <ListBox x:Name="RecentFilesListBox"
+                 Grid.Row="2"
+                 Margin="4,0,0,3"
+                 Background="White"
+                 Foreground="#171717"
+                 BorderBrush="#9CA3AA"
+                 FontFamily="Arial"
+                 FontSize="10"
+                 SelectionChanged="RecentFilesListBox_SelectionChanged" />
+
+                <Grid Grid.Row="3" Margin="4,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="72" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <CheckBox Content="Video contains Alpha Channel" Foreground="#E5E9ED" VerticalAlignment="Center" Margin="0,0,18,0" />
+                        <CheckBox Content="Video is Interlaced" Foreground="#E5E9ED" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="Clear" Height="22" Background="#F1F1F1" Foreground="#222222" BorderBrush="#B9B9B9" />
+                </Grid>
+
+                <Grid Grid.Row="4" Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="95" />
+                        <ColumnDefinition Width="92" />
+                        <ColumnDefinition Width="92" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,8,0">
+                        <TextBlock Text="Number" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <ComboBox Width="48" Height="21" SelectedIndex="0" FontFamily="Arial" FontSize="10">
+                            <ComboBoxItem Content="1" />
+                            <ComboBoxItem Content="2" />
+                            <ComboBoxItem Content="3" />
+                            <ComboBoxItem Content="4" />
+                        </ComboBox>
+                    </StackPanel>
+                    <Button Grid.Column="2" Content="OK" Style="{StaticResource DialogButton}" Click="OKFORBrowseFile_Click" />
+                    <Button Grid.Column="3" Content="Cancel" Style="{StaticResource DialogButton}" Click="CANCELFORBrowseFile_Click" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
